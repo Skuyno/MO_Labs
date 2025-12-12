@@ -15,7 +15,7 @@ type ResultMul struct {
 
 func New(result *mat.VecDense, countMeasurements int, accuracy float64, iterations int) *ResultMul {
 	return &ResultMul{
-		Result:            *result, // копируем значение из указателя
+		Result:            *result,
 		CountMeasurements: countMeasurements,
 		Accuracy:          accuracy,
 		Iterations:        iterations,
@@ -23,7 +23,14 @@ func New(result *mat.VecDense, countMeasurements int, accuracy float64, iteratio
 }
 
 func (res *ResultMul) Clear() {
-	res.Result = *mat.NewVecDense(3, []float64{0.0, 0.0, 0.0})
+	res.ClearLen(res.Result.Len())
+}
+
+func (res *ResultMul) ClearLen(length int) {
+	if length <= 0 {
+		length = 3
+	}
+	res.Result = *mat.NewVecDense(length, make([]float64, length))
 	res.CountMeasurements = 0
 	res.Accuracy = 0.0
 	res.Iterations = 0
@@ -31,7 +38,7 @@ func (res *ResultMul) Clear() {
 
 func (res *ResultMul) String() string {
 	return fmt.Sprintf(
-		"\tРезультат: %f\n\tКоличество измерений: %d\n\tТочность: %e\n\tКоличество итераций: %d\n",
+		"\tРезультат: %v\n\tКоличество измерений: %d\n\tТочность: %e\n\tКоличество итераций: %d\n",
 		res.Result, res.CountMeasurements, res.Accuracy, res.Iterations,
 	)
 }
